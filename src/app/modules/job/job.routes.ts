@@ -39,11 +39,15 @@
 import express, { NextFunction, Request, Response } from 'express';
 import { JobController } from './job.controller';
 import auth from '../../middlewares/auth';
-import { jobCreateSchema, jobUpdateSchema } from './job.validation';
+// import { jobCreateSchema, jobUpdateSchema } from './job.validation';
 
 import { USER_ROLE } from '../user/user.const';
 import validateRequest from '../../middlewares/validateRequest';
 import { upload } from '../../utils/sendImageToCloudinary';
+import {
+  jobCreateValidationSchema,
+  jobUpdateValidationSchema,
+} from './job.validation';
 
 const router = express.Router();
 
@@ -55,7 +59,7 @@ router.post(
     req.body = JSON.parse(req.body.data);
     next();
   },
-  validateRequest(jobCreateSchema),
+  validateRequest(jobCreateValidationSchema),
   JobController.createJob,
 );
 
@@ -72,7 +76,7 @@ router.get('/:id', JobController.getSingleJob);
 router.patch(
   '/:id',
   auth(USER_ROLE.admin, USER_ROLE.recruiter),
-  validateRequest(jobUpdateSchema),
+  validateRequest(jobUpdateValidationSchema),
   JobController.updateJob,
 );
 
