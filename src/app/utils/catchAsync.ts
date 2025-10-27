@@ -8,10 +8,10 @@ type AsyncRequestHandler = (
   next: NextFunction,
 ) => Promise<any>;
 
-const catchAsync = (fn: AsyncRequestHandler): RequestHandler => {
+const catchAsync2 = (fn: AsyncRequestHandler): RequestHandler => {
   return (req: Request, res: Response, next: NextFunction) => {
     fn(req, res, next).catch((err) => next(err));
   };
 };
 
-export default catchAsync;
+export default catchAsync2;

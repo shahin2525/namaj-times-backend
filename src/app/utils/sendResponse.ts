@@ -28,7 +28,7 @@
 import { Response } from 'express';
 import StatusCodes from 'http-status-codes';
 
-const sendResponse = <T>(
+const sendResponse2 = <T>(
   res: Response,
   data: T,
   message: string,
@@ -43,4 +43,4 @@ const sendResponse = <T>(
   });
 };
 
-export default sendResponse;
+export default sendResponse2;
