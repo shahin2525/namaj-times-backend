@@ -10,5 +10,4 @@ const router = Router();
  * Returns: { city?, town?, village?, state?, country?, countryCode? }
  */
 router.post('/reverse', locationController.reverse);
-
-export default router;
+export const LocationRoutes = router;

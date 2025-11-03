@@ -70,5 +70,4 @@ const router = Router();
  *  /api/v1/prayer-times?lat=23.7104&lng=90.4074&date=2025-01-24&tz=Asia/Dhaka
  */
 router.get('/', getPrayerTimes);
-
-export default router;
+export const PrayerRoutes = router;
